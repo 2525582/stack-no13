@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STACK No.13 ― 第十三書架 | 創作記録保管庫</title>
+<meta name="description" content="存在しない書架に、確かにある記録。人物・世界・物語・信号・画像を保管する、ぱんだの創作アーカイブ施設「第十三書架」。">
+<meta property="og:title" content="STACK No.13 ― 第十三書架">
+<meta property="og:description" content="存在しない書架に、確かにある記録。">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へ移動</a>
+
+<!-- 入館ゲート -->
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-label="入館手続き">
+  <div class="gate-panel gate-left" aria-hidden="true"></div>
+  <div class="gate-panel gate-right" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <p class="gate-eyebrow">CREATIVE RECORDS DEPOSITORY</p>
+    <h1 class="gate-title"><span>STACK</span><span class="gate-no">No.13</span></h1>
+    <p class="gate-ja">第 十 三 書 架</p>
+    <p class="gate-catch">存在しない書架に、確かにある記録。</p>
+    <div class="gate-card" id="gateCard">
+      <div class="gate-card-head"><span>閲覧証申請</span><span>READER PASS</span></div>
+      <dl class="gate-fields">
+        <div><dt>閲覧者番号</dt><dd id="gateVisitor">----</dd></div>
+        <div><dt>入館先</dt><dd>第十三書架 / 総合目録室</dd></div>
+        <div><dt>状態</dt><dd id="gateStatus">未認証</dd></div>
+      </dl>
+      <div class="gate-stamp" id="gateStamp" aria-hidden="true">入館許可</div>
+      <button class="gate-btn" id="gateEnter" type="button">閲覧証を発行して入館する</button>
+      <button class="gate-skip" id="gateSkip" type="button">認証を省略して入る</button>
+    </div>
+    <p class="gate-note">音声は自動再生されません。演出は数秒で終わり、いつでも省略できます。</p>
+  </div>
+</div>
+
+<!-- ページ遷移の幕 -->
+<div id="curtain" class="curtain" aria-hidden="true">
+  <div class="curtain-inner">
+    <p class="curtain-code" id="curtainCode"></p>
+    <p class="curtain-label" id="curtainLabel"></p>
+    <div class="curtain-line"></div>
+  </div>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#/" data-nav="INDEX / 総合目録" data-code="STACK No.13">
+    <span class="brand-mark" aria-hidden="true">13</span>
+    <span class="brand-text"><strong>STACK No.13</strong><small>第十三書架</small></span>
+  </a>
+  <nav class="header-nav" aria-label="主要カテゴリー">
+    <a href="#/characters" data-nav="CHARACTERS / 人物記録" data-code="ROOM 01">人物</a>
+    <a href="#/worlds" data-nav="WORLDS / 世界記録" data-code="ROOM 02">世界</a>
+    <a href="#/plots" data-nav="PLOTS / 物語記録" data-code="ROOM 03">物語</a>
+    <a href="#/signals" data-nav="SIGNALS / 感覚資料" data-code="VAULT 04">信号</a>
+    <a href="#/gallery" data-nav="GALLERY / 収蔵画像" data-code="VAULT 05">画像</a>
+    <a href="#/about" data-nav="ABOUT / 施設案内" data-code="GUIDE">案内</a>
+  </nav>
+  <div class="header-tools">
+    <span class="open-status"><span class="open-dot" aria-hidden="true"></span>開館中 <time id="clock">--:--</time></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="昼と夜の閲覧室を切り替える">昼</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false">目録</button>
+  </div>
+</header>
+
+<!-- 全画面目録 -->
+<div id="menu" class="menu" role="dialog" aria-modal="true" aria-label="総合目録" hidden>
+  <div class="menu-head">
+    <p>STACK No.13 ― 総合目録</p>
+    <button class="menu-close" id="menuClose" type="button">閉じる ✕</button>
+  </div>
+  <form class="menu-search" id="menuSearch">
+    <label class="visually-hidden" for="menuSearchInput">全記録を検索</label>
+    <input id="menuSearchInput" type="search" placeholder="記録名・タグ・番号で検索" autocomplete="off">
+    <button type="submit">検索</button>
+  </form>
+  <nav class="menu-list" id="menuList" aria-label="目録"></nav>
+  <p class="menu-foot" id="menuFoot"></p>
+</div>
+
+<main id="main" class="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-logo">STACK No.13</p>
+      <p class="footer-ja">第十三書架 ― 創作記録保管庫</p>
+      <p class="footer-note">存在しない書架に、確かにある記録。<br>人物・世界・物語・信号・画像を、静かに保管しています。</p>
+    </div>
+    <nav class="footer-nav" aria-label="フッター">
+      <a href="#/" data-nav="INDEX / 総合目録" data-code="STACK No.13">総合目録</a>
+      <a href="#/characters" data-nav="CHARACTERS / 人物記録" data-code="ROOM 01">人物記録</a>
+      <a href="#/worlds" data-nav="WORLDS / 世界記録" data-code="ROOM 02">世界記録</a>
+      <a href="#/plots" data-nav="PLOTS / 物語記録" data-code="ROOM 03">物語記録</a>
+      <a href="#/signals" data-nav="SIGNALS / 感覚資料" data-code="VAULT 04">感覚資料</a>
+      <a href="#/gallery" data-nav="GALLERY / 収蔵画像" data-code="VAULT 05">収蔵画像</a>
+      <a href="#/about" data-nav="ABOUT / 施設案内" data-code="GUIDE">施設案内</a>
+    </nav>
+    <div class="footer-meta">
+      <p>閲覧者番号 <span id="footerVisitor">----</span></p>
+      <p>閲覧済み記録 <span id="footerRead">0</span> 件</p>
+      <button class="footer-replay" id="replayGate" type="button">入館演出をもう一度見る</button>
+    </div>
+  </div>
+  <p class="footer-credit">© ぱんだ ― STACK No.13 / 第十三書架。記録・画像の無断転載はご遠慮ください。</p>
+</footer>
+
+<nav class="dock" aria-label="下部ナビゲーション">
+  <a href="#/" data-dock="home" data-nav="INDEX / 総合目録" data-code="STACK No.13"><span>目録</span><small>INDEX</small></a>
+  <a href="#/characters" data-dock="characters" data-nav="CHARACTERS / 人物記録" data-code="ROOM 01"><span>人物</span><small>CHARA</small></a>
+  <a href="#/worlds" data-dock="worlds" data-nav="WORLDS / 世界記録" data-code="ROOM 02"><span>世界</span><small>WORLD</small></a>
+  <a href="#/plots" data-dock="plots" data-nav="PLOTS / 物語記録" data-code="ROOM 03"><span>物語</span><small>PLOT</small></a>
+  <a href="#/gallery" data-dock="gallery" data-nav="GALLERY / 収蔵画像" data-code="VAULT 05"><span>画像</span><small>GALLERY</small></a>
+</nav>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="画像拡大" hidden>
+  <button class="lightbox-close" id="lightboxClose" type="button">閉じる ✕</button>
+  <figure>
+    <img id="lightboxImg" alt="">
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
